@@ -227,6 +227,9 @@ def user_control():
         LmG.set_velocity((Control.axis3.position() - Control.axis1.position()), PERCENT)
         RmG.spin(FORWARD)
         LmG.spin(FORWARD)
+        
+        Control.buttonR1.pressed(r1_pressed)
+        Control.buttonR2.pressed(r2_pressed)
 
         if Control.buttonL1.pressing():
             Intake1.set_velocity(100, PERCENT)
@@ -238,8 +241,7 @@ def user_control():
         
         wait(20, MSEC)
 
-        Control.buttonR1.pressed(r1_pressed)
-        Control.buttonR2.pressed(r2_pressed)
+        
 
 # create competition instance
 comp = Competition(user_control, autonomous)
